@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  safedock:
+    build: .
+    image: safedock:latest
+    container_name: safedock
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=development
+      - PORT=8080
+      - JWT_SECRET=your_secret_key
+      - ALLOWED_ORIGIN=http://localhost:3000
+      - LOG_LEVEL=info
+    volumes:
+      - ./src:/usr/src/app/src:ro
+    read_only: true
+    restart: unless-stopped
+

@@ -1,0 +1,36 @@
+{
+  "name": "safedock",
+  "version": "1.0.0",
+  "description": "SafeDock – Secure Dockerized Microservice Template",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "test": "jest --runInBand",
+    "lint": "eslint .",
+    "docker:build": "docker build -t safedock .",
+    "docker:up": "docker compose up -d --build",
+    "docker:test": "docker run --rm -e JWT_SECRET=test_secret -e ALLOWED_ORIGIN=http://localhost:3000 safedock npm test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "winston": "^3.13.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.4"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
+
